@@ -1,0 +1,247 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+
+  // Connection URLs are no longer allowed in schema files (Prisma 7+).
+  // Move connection URLs for Migrate to prisma.config.ts and pass either
+  // `adapter` (for a direct DB connection) or `accelerateUrl` (for Accelerate)
+  // to the PrismaClient constructor.
+  // See: https://pris.ly/d/config-datasource and https://pris.ly/d/prisma7-client-config
+}
+
+// ENUMS
+enum EstadoPersona {
+  Activo
+  Inactivo
+}
+
+enum CargoPersona {
+  Instructor
+  Otro
+}
+
+enum GeneroPersona {
+  Masculino
+  Femenino
+  Otro
+}
+
+enum EstadoAcceso {
+  Activo
+  Inactivo
+}
+
+enum TipoPrograma {
+  Tecnico
+  Tecnologo
+  Curso
+  Diplomado
+}
+
+// CORE MODELS
+model departamentos {
+  id_departamento Int           @id @default(autoincrement())
+  nombre          String        @db.VarChar(50)
+  municipios      municipios[]
+}
+
+model municipios {
+  id_municipio    Int           @id @default(autoincrement())
+  nombre          String        @db.VarChar(50)
+  departamento_id Int
+  departamento    departamentos @relation(fields: [departamento_id], references: [id_departamento])
+  ambientes       ambientes[]
+
+  @@index([departamento_id])
+}
+
+model personas {
+  id_persona      Int             @id @default(autoincrement())
+  nombre          String          @db.VarChar(50)
+  telefono        String          @db.VarChar(50)
+  direccion       String          @db.VarChar(50)
+  correo          String          @db.VarChar(50)
+  genero          GeneroPersona
+  municipio_id    Int
+  cargo           CargoPersona
+  estado          EstadoPersona
+  usuarios        usuarios?
+  matriculas      matriculas[]
+  
+  @@index([municipio_id])
+}
+
+model usuarios {
+  tokenVersion    Int             @default(1)
+  id_usuario      Int             @id @default(autoincrement())
+  persona_id      Int             @unique
+  aplicativo_id   Int
+  persona         personas        @relation(fields: [persona_id], references: [id_persona])
+  aplicativo      Aplicativos     @relation(fields: [aplicativo_id], references: [id_aplicativo])
+  accesos         accesos[]
+  credenciales    credenciales[]
+  permisos        permisos[]
+
+  @@index([aplicativo_id])
+}
+
+model accesos {
+  id_acceso       Int             @id @default(autoincrement())
+  token           String          @db.VarChar(200)
+  usuario_id      Int
+  fecha_ingreso   DateTime        @db.Date
+  fecha_salida    DateTime?       @db.Date
+  estado          EstadoAcceso
+  usuario         usuarios        @relation(fields: [usuario_id], references: [id_usuario])
+
+  @@index([usuario_id])
+}
+
+// APPLICATION MODELS
+model Aplicativos {
+  id_aplicativo   Int             @id @default(autoincrement())
+  nombre          String          @db.VarChar(50)
+  usuarios        usuarios[]
+  roles           roles[]
+  modulos         Modulos[]
+}
+
+model roles {
+  id_rol          Int             @id @default(autoincrement())
+  nombre          String          @db.VarChar(20)
+  aplicativo_id   Int
+  aplicativo      Aplicativos     @relation(fields: [aplicativo_id], references: [id_aplicativo])
+  credenciales    credenciales[]
+  permisos        permisos[]
+
+  @@index([aplicativo_id])
+}
+
+model credenciales {
+  id_credencial   Int             @id @default(autoincrement())
+  login           String
+  password        String
+  rol_id          Int
+  usuario_id      Int
+  rol             roles           @relation(fields: [rol_id], references: [id_rol])
+  usuario         usuarios        @relation(fields: [usuario_id], references: [id_usuario])
+
+  @@index([rol_id])
+  @@index([usuario_id])
+}
+
+model Modulos {
+  id_modulo       Int             @id @default(autoincrement())
+  aplicativo_id   Int
+  nombre          String          @db.VarChar(50)
+  aplicativo      Aplicativos     @relation(fields: [aplicativo_id], references: [id_aplicativo])
+  servicios       Servicios[]
+
+  @@index([aplicativo_id])
+}
+
+model Servicios {
+  id_servicio     Int             @id @default(autoincrement())
+  nombre          String          @db.VarChar(50)
+  url             String          @db.VarChar(100)
+  modulo_id       Int
+  modulo          Modulos         @relation(fields: [modulo_id], references: [id_modulo])
+  permisos        permisos[]
+
+  @@index([modulo_id])
+}
+
+model permisos {
+  id_permiso      Int             @id @default(autoincrement())
+  usuario_id      Int
+  rol_id          Int
+  servicio_id     Int
+  usuario         usuarios        @relation(fields: [usuario_id], references: [id_usuario])
+  rol             roles           @relation(fields: [rol_id], references: [id_rol])
+  servicio        Servicios       @relation(fields: [servicio_id], references: [id_servicio])
+
+  @@index([usuario_id])
+  @@index([rol_id])
+  @@index([servicio_id])
+}
+
+// TRAINING MODELS
+model centro_formacion {
+  id_centro       Int             @id @default(autoincrement())
+  nombre          String          @db.VarChar(50)
+  sedes           sedes[]
+}
+
+model sedes {
+  id_sede         Int             @id @default(autoincrement())
+  nombre          String          @db.VarChar(50)
+  centro_formacion_id Int
+  centro_formacion centro_formacion @relation(fields: [centro_formacion_id], references: [id_centro])
+  ambientes       ambientes[]
+  areas           areas[]
+
+  @@index([centro_formacion_id])
+}
+
+model ambientes {
+  id_ambiente     Int             @id @default(autoincrement())
+  nombre          String          @db.VarChar(50)
+  municipio_id    Int
+  sede_id         Int
+  municipio       municipios      @relation(fields: [municipio_id], references: [id_municipio])
+  sede            sedes           @relation(fields: [sede_id], references: [id_sede])
+
+  @@index([municipio_id])
+  @@index([sede_id])
+}
+
+model areas {
+  id_area         Int             @id @default(autoincrement())
+  nombre          String          @db.VarChar(50)
+  sede_id         Int
+  sede            sedes           @relation(fields: [sede_id], references: [id_sede])
+  cursos          cursos[]
+
+  @@index([sede_id])
+}
+
+model programas {
+  id_programa     Int             @id @default(autoincrement())
+  nombre          String          @db.VarChar(50)
+  tipo            TipoPrograma
+  cursos          cursos[]
+}
+
+model cursos {
+  id_curso        Int             @id @default(autoincrement())
+  codigo          Int
+  fecha_inicio    DateTime        @db.Date
+  fecha_fin       DateTime        @db.Date
+  fin_lectiva     DateTime        @db.Date
+  area_id         Int
+  programa_id     Int
+  lider           Int // Assuming this is a person_id, but the ERD is ambiguous. Keeping as Int for now.
+  area            areas           @relation(fields: [area_id], references: [id_area])
+  programa        programas       @relation(fields: [programa_id], references: [id_programa])
+  matriculas      matriculas[]
+
+  @@index([area_id])
+  @@index([programa_id])
+}
+
+model matriculas {
+  id_matricula    Int             @id @default(autoincrement())
+  persona_id      Int
+  curso_id        Int
+  persona         personas        @relation(fields: [persona_id], references: [id_persona])
+  curso           cursos          @relation(fields: [curso_id], references: [id_curso])
+
+  @@index([persona_id])
+  @@index([curso_id])
+}

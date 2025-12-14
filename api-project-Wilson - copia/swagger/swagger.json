@@ -1,0 +1,1074 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "API SENA - Documentación Completa",
+    "version": "1.0.0",
+    "description": "Documentación detallada (OpenAPI 3.0) para las rutas del proyecto Prisma + Express."
+  },
+  "servers": [
+    { "url": "http://localhost:3000", "description": "Servidor local" }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Usar: Authorization: Bearer {token}"
+      }
+    },
+    "parameters": {
+      "idParam": {
+        "name": "id",
+        "in": "path",
+        "description": "Identificador único del recurso",
+        "required": true,
+        "schema": { "type": "integer", "example": 1 }
+      }
+    },
+    "schemas": {
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "message": { "type": "string", "example": "Descripción del error" },
+          "details": { "type": "object", "nullable": true }
+        }
+      },
+      "LoginRequest": {
+        "type": "object",
+        "properties": {
+          "login": { "type": "string", "example": "juanperez" },
+          "password": { "type": "string", "example": "P@ssw0rd" }
+        },
+        "required": ["login", "password"]
+      },
+      "LoginResponse": {
+        "type": "object",
+        "properties": {
+          "token": { "type": "string", "example": "eyJhbGciOiJIUzI1Ni..." },
+          "expiresIn": { "type": "string", "example": "1h" }
+        }
+      },
+      "Departamento": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 5 },
+          "nombre": { "type": "string", "example": "Huila" },
+          "codigo": { "type": "string", "example": "41" },
+          "createdAt": { "type": "string", "format": "date-time", "example": "2025-01-01T12:00:00Z" }
+        }
+      },
+      "DepartamentoInput": {
+        "type": "object",
+        "properties": {
+          "nombre": { "type": "string", "example": "Huila" },
+          "codigo": { "type": "string", "example": "41" }
+        },
+        "required": ["nombre"]
+      },
+      "Municipio": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 23 },
+          "nombre": { "type": "string", "example": "Neiva" },
+          "departamentoId": { "type": "integer", "example": 5 }
+        }
+      },
+      "MunicipioInput": {
+        "type": "object",
+        "properties": {
+          "nombre": { "type": "string", "example": "Neiva" },
+          "departamentoId": { "type": "integer", "example": 5 }
+        },
+        "required": ["nombre", "departamentoId"]
+      },
+      "Ambiente": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "nombre": { "type": "string", "example": "Laboratorio 1" },
+          "ubicacion": { "type": "string", "example": "Bloque A" }
+        }
+      },
+      "AmbienteInput": {
+        "type": "object",
+        "properties": {
+          "nombre": { "type": "string", "example": "Laboratorio 1" },
+          "ubicacion": { "type": "string", "example": "Bloque A" }
+        },
+        "required": ["nombre"]
+      },
+      "Aplicativo": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 2 },
+          "nombre": { "type": "string", "example": "Sistema de Matricula" },
+          "version": { "type": "string", "example": "v1.2.0" }
+        }
+      },
+      "AplicativoInput": {
+        "type": "object",
+        "properties": {
+          "nombre": { "type": "string", "example": "Sistema de Matricula" },
+          "version": { "type": "string", "example": "v1.2.0" }
+        },
+        "required": ["nombre"]
+      },
+      "Persona": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 12 },
+          "nombre": { "type": "string", "example": "Carlos Pérez" },
+          "documento": { "type": "string", "example": "1020304050" },
+          "email": { "type": "string", "format": "email", "example": "carlos@example.com" }
+        }
+      },
+      "PersonaInput": {
+        "type": "object",
+        "properties": {
+          "nombre": { "type": "string", "example": "Carlos Pérez" },
+          "documento": { "type": "string", "example": "1020304050" },
+          "email": { "type": "string", "format": "email", "example": "carlos@example.com" }
+        },
+        "required": ["nombre", "documento"]
+      },
+      "Usuario": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 3 },
+          "username": { "type": "string", "example": "admin" },
+          "personaId": { "type": "integer", "example": 12 },
+          "roles": {
+            "type": "array",
+            "items": { "type": "string" },
+            "example": ["ADMIN", "USER"]
+          }
+        }
+      },
+      "UsuarioInput": {
+        "type": "object",
+        "properties": {
+          "username": { "type": "string", "example": "admin" },
+          "password": { "type": "string", "example": "P@ssw0rd" },
+          "personaId": { "type": "integer", "example": 12 }
+        },
+        "required": ["username", "password"]
+      },
+      "Credencial": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 8 },
+          "usuarioId": { "type": "integer", "example": 3 },
+          "tipo": { "type": "string", "example": "SSH" },
+          "valor": { "type": "string", "example": "ssh-rsa AAAA..." }
+        }
+      },
+      "CredencialInput": {
+        "type": "object",
+        "properties": {
+          "usuarioId": { "type": "integer", "example": 3 },
+          "tipo": { "type": "string", "example": "SSH" },
+          "valor": { "type": "string", "example": "ssh-rsa AAAA..." }
+        },
+        "required": ["usuarioId", "tipo", "valor"]
+      },
+      "Rol": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "nombre": { "type": "string", "example": "ADMIN" },
+          "descripcion": { "type": "string", "example": "Acceso completo" }
+        }
+      },
+      "Modulo": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "nombre": { "type": "string", "example": "Usuarios" },
+          "descripcion": { "type": "string", "example": "Gestión de usuarios" }
+        }
+      },
+      "Servicio": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "nombre": { "type": "string", "example": "Autenticación" },
+          "ruta": { "type": "string", "example": "/api/login" }
+        }
+      },
+      "Permiso": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 1 },
+          "nombre": { "type": "string", "example": "USERS_CREATE" },
+          "descripcion": { "type": "string", "example": "Permite crear usuarios" }
+        }
+      },
+      "Centro": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 10 },
+          "nombre": { "type": "string", "example": "Centro Neiva" },
+          "direccion": { "type": "string", "example": "Calle 10 # 20-30" }
+        }
+      },
+      "CentroInput": {
+        "type": "object",
+        "properties": {
+          "nombre": { "type": "string", "example": "Centro Neiva" },
+          "direccion": { "type": "string", "example": "Calle 10 # 20-30" }
+        },
+        "required": ["nombre"]
+      },
+      "Sede": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 7 },
+          "nombre": { "type": "string", "example": "Sede Norte" },
+          "centroId": { "type": "integer", "example": 10 }
+        }
+      },
+      "SedeInput": {
+        "type": "object",
+        "properties": {
+          "nombre": { "type": "string", "example": "Sede Norte" },
+          "centroId": { "type": "integer", "example": 10 }
+        },
+        "required": ["nombre", "centroId"]
+      },
+      "Area": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 4 },
+          "nombre": { "type": "string", "example": "Informática" }
+        }
+      },
+      "AreaInput": {
+        "type": "object",
+        "properties": {
+          "nombre": { "type": "string", "example": "Informática" }
+        },
+        "required": ["nombre"]
+      },
+      "Programa": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 2 },
+          "nombre": { "type": "string", "example": "Técnico en Desarrollo" },
+          "areaId": { "type": "integer", "example": 4 }
+        }
+      },
+      "ProgramaInput": {
+        "type": "object",
+        "properties": {
+          "nombre": { "type": "string", "example": "Técnico en Desarrollo" },
+          "areaId": { "type": "integer", "example": 4 }
+        },
+        "required": ["nombre", "areaId"]
+      },
+      "Curso": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 6 },
+          "nombre": { "type": "string", "example": "JavaScript Básico" },
+          "programaId": { "type": "integer", "example": 2 }
+        }
+      },
+      "CursoInput": {
+        "type": "object",
+        "properties": {
+          "nombre": { "type": "string", "example": "JavaScript Básico" },
+          "programaId": { "type": "integer", "example": 2 }
+        },
+        "required": ["nombre", "programaId"]
+      },
+      "Matricula": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "example": 33 },
+          "personaId": { "type": "integer", "example": 12 },
+          "cursoId": { "type": "integer", "example": 6 },
+          "fecha": { "type": "string", "format": "date", "example": "2025-09-01" }
+        }
+      },
+      "MatriculaInput": {
+        "type": "object",
+        "properties": {
+          "personaId": { "type": "integer", "example": 12 },
+          "cursoId": { "type": "integer", "example": 6 },
+          "fecha": { "type": "string", "format": "date", "example": "2025-09-01" }
+        },
+        "required": ["personaId", "cursoId"]
+      }
+    }
+  },
+  "tags": [
+    { "name": "Login", "description": "Rutas relacionadas con autenticación" },
+    { "name": "Departamentos", "description": "Gestión de departamentos" },
+    { "name": "Municipios", "description": "Gestión de municipios" },
+    { "name": "Ambientes", "description": "Gestión de ambientes / aulas" },
+    { "name": "Aplicativos", "description": "Sistemas o aplicaciones registradas" },
+    { "name": "Personas", "description": "Información personal de usuarios/alumnos" },
+    { "name": "Usuarios", "description": "Cuentas de usuario del sistema" },
+    { "name": "Credenciales", "description": "Credenciales asociadas a usuarios" },
+    { "name": "Roles", "description": "Roles y permisos" },
+    { "name": "Modulos", "description": "Módulos del sistema" },
+    { "name": "Servicios", "description": "Servicios expuestos por la API" },
+    { "name": "Permisos", "description": "Permisos específicos del sistema" },
+    { "name": "Centros de Formación", "description": "Centros SENA" },
+    { "name": "Sedes", "description": "Sedes asociadas a centros" },
+    { "name": "Áreas", "description": "Áreas académicas" },
+    { "name": "Programas", "description": "Programas de formación" },
+    { "name": "Cursos", "description": "Cursos dentro de programas" },
+    { "name": "Matriculas", "description": "Matrículas de personas en cursos" }
+  ],
+  "paths": {
+    "/api/login": {
+      "post": {
+        "tags": ["Login"],
+        "summary": "Iniciar sesión y obtener token JWT",
+        "description": "Valida credenciales y devuelve un token JWT que se debe enviar en `Authorization` para las rutas protegidas.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/LoginRequest" },
+              "example": { "login": "juanperez", "password": "P@ssw0rd" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Login exitoso — devuelve token.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/LoginResponse" }
+              }
+            }
+          },
+          "400": { "description": "Faltan datos", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } },
+          "401": { "description": "Credenciales inválidas", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
+        }
+      }
+    },
+    "/api/departamentos": {
+      "get": {
+        "tags": ["Departamentos"],
+        "summary": "Obtener todos los departamentos",
+        "description": "Devuelve una lista de departamentos registrados.",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Array de departamentos",
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Departamento" } }
+              }
+            }
+          },
+          "401": { "description": "No autorizado", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
+        }
+      },
+      "post": {
+        "tags": ["Departamentos"],
+        "summary": "Crear un departamento",
+        "description": "Crea un nuevo departamento. Requiere nombre; el campo `codigo` es opcional.",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/DepartamentoInput" },
+              "example": { "nombre": "Cundinamarca", "codigo": "25" }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Departamento creado", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Departamento" } } } },
+          "400": { "description": "Datos inválidos", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
+        }
+      }
+    },
+    "/api/departamentos/{id}": {
+      "get": {
+        "tags": ["Departamentos"],
+        "summary": "Obtener departamento por ID",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Departamento encontrado", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Departamento" } } } },
+          "404": { "description": "No encontrado", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
+        }
+      },
+      "put": {
+        "tags": ["Departamentos"],
+        "summary": "Actualizar departamento",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/DepartamentoInput" },
+              "example": { "nombre": "Huila (actualizado)", "codigo": "41" }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Departamento actualizado", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Departamento" } } } },
+          "400": { "description": "Datos inválidos", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
+        }
+      },
+      "delete": {
+        "tags": ["Departamentos"],
+        "summary": "Eliminar departamento",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "204": { "description": "Eliminado correctamente (sin contenido)" },
+          "404": { "description": "No encontrado", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
+        }
+      }
+    },
+    "/api/municipios": {
+      "get": {
+        "tags": ["Municipios"],
+        "summary": "Obtener todos los municipios",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Listado de municipios", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Municipio" } } } } }
+        }
+      },
+      "post": {
+        "tags": ["Municipios"],
+        "summary": "Crear municipio",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/MunicipioInput" },
+              "example": { "nombre": "Neiva", "departamentoId": 5 }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Municipio creado", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Municipio" } } } } }
+      }
+    },
+    "/api/municipios/{id}": {
+      "get": {
+        "tags": ["Municipios"],
+        "summary": "Obtener municipio por ID",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Municipio", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Municipio" } } } },
+          "404": { "description": "No encontrado", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
+        }
+      },
+      "put": {
+        "tags": ["Municipios"],
+        "summary": "Actualizar municipio",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/MunicipioInput" } } }
+        },
+        "responses": { "200": { "description": "Actualizado", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Municipio" } } } } }
+      },
+      "delete": {
+        "tags": ["Municipios"],
+        "summary": "Eliminar municipio",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "204": { "description": "Eliminado" }, "404": { "description": "No encontrado" } }
+      }
+    },
+    "/api/ambientes": {
+      "get": {
+        "tags": ["Ambientes"],
+        "summary": "Listar ambientes",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Lista de ambientes", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Ambiente" } } } } } }
+      },
+      "post": {
+        "tags": ["Ambientes"],
+        "summary": "Crear ambiente",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AmbienteInput" }, "example": { "nombre": "Laboratorio 2", "ubicacion": "Bloque B" } } } },
+        "responses": { "201": { "description": "Ambiente creado", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Ambiente" } } } } }
+      }
+    },
+    "/api/ambientes/{id}": {
+      "get": {
+        "tags": ["Ambientes"],
+        "summary": "Obtener ambiente por ID",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Ambiente", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Ambiente" } } } }, "404": { "description": "No encontrado" } }
+      },
+      "put": {
+        "tags": ["Ambientes"],
+        "summary": "Actualizar ambiente",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AmbienteInput" } } } },
+        "responses": { "200": { "description": "Actualizado" } }
+      },
+      "delete": {
+        "tags": ["Ambientes"],
+        "summary": "Eliminar ambiente",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "204": { "description": "Eliminado" }, "404": { "description": "No encontrado" } }
+      }
+    },
+    "/api/aplicativos": {
+      "get": {
+        "tags": ["Aplicativos"],
+        "summary": "Obtener aplicativos",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Lista de aplicativos", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Aplicativo" } } } } } }
+      },
+      "post": {
+        "tags": ["Aplicativos"],
+        "summary": "Crear aplicativo",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AplicativoInput" }, "example": { "nombre": "App Prueba", "version": "v1.0" } } } },
+        "responses": { "201": { "description": "Aplicativo creado", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Aplicativo" } } } } }
+      }
+    },
+    "/api/aplicativos/{id}": {
+      "get": {
+        "tags": ["Aplicativos"],
+        "summary": "Obtener aplicativo por ID",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Aplicativo", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Aplicativo" } } } }, "404": { "description": "No encontrado" } }
+      },
+      "put": {
+        "tags": ["Aplicativos"],
+        "summary": "Actualizar aplicativo",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AplicativoInput" } } } },
+        "responses": { "200": { "description": "Actualizado" } }
+      },
+      "delete": {
+        "tags": ["Aplicativos"],
+        "summary": "Eliminar aplicativo",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "204": { "description": "Eliminado" }, "404": { "description": "No encontrado" } }
+      }
+    },
+    "/api/personas": {
+      "get": {
+        "tags": ["Personas"],
+        "summary": "Obtener personas",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Listado de personas", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Persona" } } } } } }
+      },
+      "post": {
+        "tags": ["Personas"],
+        "summary": "Crear persona",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PersonaInput" }, "example": { "nombre": "Luisa Gómez", "documento": "1098765432", "email": "luisa@example.com" } } } },
+        "responses": { "201": { "description": "Persona creada", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Persona" } } } } }
+      }
+    },
+    "/api/personas/{id}": {
+      "get": {
+        "tags": ["Personas"],
+        "summary": "Obtener persona por ID",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Persona", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Persona" } } } }, "404": { "description": "No encontrado" } }
+      },
+      "put": {
+        "tags": ["Personas"],
+        "summary": "Actualizar persona",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PersonaInput" } } } },
+        "responses": { "200": { "description": "Actualizado" } }
+      },
+      "delete": {
+        "tags": ["Personas"],
+        "summary": "Eliminar persona",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "204": { "description": "Eliminado" }, "404": { "description": "No encontrado" } }
+      }
+    },
+    "/api/usuarios": {
+      "get": {
+        "tags": ["Usuarios"],
+        "summary": "Listar usuarios",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Usuarios", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Usuario" } } } } } }
+      },
+      "post": {
+        "tags": ["Usuarios"],
+        "summary": "Crear usuario",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/UsuarioInput" }, "example": { "username": "nuevo", "password": "P@ssw0rd", "personaId": 12 } } } },
+        "responses": { "201": { "description": "Usuario creado", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Usuario" } } } } }
+      }
+    },
+    "/api/usuarios/{id}": {
+      "get": {
+        "tags": ["Usuarios"],
+        "summary": "Obtener usuario por ID",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Usuario", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Usuario" } } } }, "404": { "description": "No encontrado" } }
+      },
+      "put": {
+        "tags": ["Usuarios"],
+        "summary": "Actualizar usuario",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/UsuarioInput" } } } },
+        "responses": { "200": { "description": "Actualizado" } }
+      },
+      "delete": {
+        "tags": ["Usuarios"],
+        "summary": "Eliminar usuario",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "204": { "description": "Eliminado" }, "404": { "description": "No encontrado" } }
+      }
+    },
+    "/api/credenciales": {
+      "get": {
+        "tags": ["Credenciales"],
+        "summary": "Listar credenciales",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Credenciales", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Credencial" } } } } } }
+      },
+      "post": {
+        "tags": ["Credenciales"],
+        "summary": "Crear credencial",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CredencialInput" }, "example": { "usuarioId": 3, "tipo": "SSH", "valor": "ssh-rsa AAAA..." } } } },
+        "responses": { "201": { "description": "Credencial creada", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Credencial" } } } } }
+      }
+    },
+    "/api/credenciales/{id}": {
+      "get": {
+        "tags": ["Credenciales"],
+        "summary": "Obtener credencial por ID",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Credencial", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Credencial" } } } }, "404": { "description": "No encontrado" } }
+      },
+      "put": {
+        "tags": ["Credenciales"],
+        "summary": "Actualizar credencial",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CredencialInput" } } } },
+        "responses": { "200": { "description": "Actualizado" } }
+      },
+      "delete": {
+        "tags": ["Credenciales"],
+        "summary": "Eliminar credencial",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "204": { "description": "Eliminado" }, "404": { "description": "No encontrado" } }
+      }
+    },
+    "/api/roles": {
+      "get": {
+        "tags": ["Roles"],
+        "summary": "Listar roles",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Roles", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Rol" } } } } } }
+      },
+      "post": {
+        "tags": ["Roles"],
+        "summary": "Crear rol",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "properties": { "nombre": { "type": "string" }, "descripcion": { "type": "string" } }, "required": ["nombre"] }, "example": { "nombre": "INSTRUCTOR", "descripcion": "Acceso a cursos" } } } },
+        "responses": { "201": { "description": "Rol creado" } }
+      }
+    },
+    "/api/roles/{id}": {
+      "get": {
+        "tags": ["Roles"],
+        "summary": "Obtener rol por ID",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Rol", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Rol" } } } }, "404": { "description": "No encontrado" } }
+      },
+      "put": {
+        "tags": ["Roles"],
+        "summary": "Actualizar rol",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "properties": { "nombre": { "type": "string" }, "descripcion": { "type": "string" } } } } } },
+        "responses": { "200": { "description": "Actualizado" } }
+      },
+      "delete": {
+        "tags": ["Roles"],
+        "summary": "Eliminar rol",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "204": { "description": "Eliminado" }, "404": { "description": "No encontrado" } }
+      }
+    },
+    "/api/modulos": {
+      "get": {
+        "tags": ["Modulos"],
+        "summary": "Listar módulos",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Módulos", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Modulo" } } } } } }
+      },
+      "post": {
+        "tags": ["Modulos"],
+        "summary": "Crear módulo",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "properties": { "nombre": { "type": "string" }, "descripcion": { "type": "string" } }, "required": ["nombre"] }, "example": { "nombre": "Matriculas", "descripcion": "Gestión de matrículas" } } } },
+        "responses": { "201": { "description": "Módulo creado" } }
+      }
+    },
+    "/api/modulos/{id}": {
+      "get": {
+        "tags": ["Modulos"],
+        "summary": "Obtener módulo por ID",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Módulo", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Modulo" } } } }, "404": { "description": "No encontrado" } }
+      },
+      "put": {
+        "tags": ["Modulos"],
+        "summary": "Actualizar módulo",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object" } } } },
+        "responses": { "200": { "description": "Actualizado" } }
+      },
+      "delete": {
+        "tags": ["Modulos"],
+        "summary": "Eliminar módulo",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "204": { "description": "Eliminado" }, "404": { "description": "No encontrado" } }
+      }
+    },
+    "/api/servicios": {
+      "get": {
+        "tags": ["Servicios"],
+        "summary": "Listar servicios",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Servicios", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Servicio" } } } } } }
+      },
+      "post": {
+        "tags": ["Servicios"],
+        "summary": "Crear servicio",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "properties": { "nombre": { "type": "string" }, "ruta": { "type": "string" } }, "required": ["nombre"] }, "example": { "nombre": "Autenticación", "ruta": "/api/login" } } } },
+        "responses": { "201": { "description": "Servicio creado" } }
+      }
+    },
+    "/api/servicios/{id}": {
+      "get": {
+        "tags": ["Servicios"],
+        "summary": "Obtener servicio por ID",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Servicio", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Servicio" } } } }, "404": { "description": "No encontrado" } }
+      },
+      "put": {
+        "tags": ["Servicios"],
+        "summary": "Actualizar servicio",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object" } } } },
+        "responses": { "200": { "description": "Actualizado" } }
+      },
+      "delete": {
+        "tags": ["Servicios"],
+        "summary": "Eliminar servicio",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "204": { "description": "Eliminado" }, "404": { "description": "No encontrado" } }
+      }
+    },
+    "/api/permisos": {
+      "get": {
+        "tags": ["Permisos"],
+        "summary": "Listar permisos",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Permisos", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Permiso" } } } } } }
+      },
+      "post": {
+        "tags": ["Permisos"],
+        "summary": "Crear permiso",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "properties": { "nombre": { "type": "string" }, "descripcion": { "type": "string" } }, "required": ["nombre"] }, "example": { "nombre": "COURSE_VIEW", "descripcion": "Ver cursos" } } } },
+        "responses": { "201": { "description": "Permiso creado" } }
+      }
+    },
+    "/api/permisos/{id}": {
+      "get": {
+        "tags": ["Permisos"],
+        "summary": "Obtener permiso por ID",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Permiso", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Permiso" } } } }, "404": { "description": "No encontrado" } }
+      },
+      "put": {
+        "tags": ["Permisos"],
+        "summary": "Actualizar permiso",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object" } } } },
+        "responses": { "200": { "description": "Actualizado" } }
+      },
+      "delete": {
+        "tags": ["Permisos"],
+        "summary": "Eliminar permiso",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "204": { "description": "Eliminado" }, "404": { "description": "No encontrado" } }
+      }
+    },
+    "/api/centros": {
+      "get": {
+        "tags": ["Centros de Formación"],
+        "summary": "Listar centros",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Centros", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Centro" } } } } } }
+      },
+      "post": {
+        "tags": ["Centros de Formación"],
+        "summary": "Crear centro",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CentroInput" }, "example": { "nombre": "Centro Prueba", "direccion": "Calle 1 #1-1" } } } },
+        "responses": { "201": { "description": "Centro creado" } }
+      }
+    },
+    "/api/centros/{id}": {
+      "get": {
+        "tags": ["Centros de Formación"],
+        "summary": "Obtener centro por ID",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Centro", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Centro" } } } }, "404": { "description": "No encontrado" } }
+      },
+      "put": {
+        "tags": ["Centros de Formación"],
+        "summary": "Actualizar centro",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CentroInput" } } } },
+        "responses": { "200": { "description": "Actualizado" } }
+      },
+      "delete": {
+        "tags": ["Centros de Formación"],
+        "summary": "Eliminar centro",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "204": { "description": "Eliminado" }, "404": { "description": "No encontrado" } }
+      }
+    },
+    "/api/sedes": {
+      "get": {
+        "tags": ["Sedes"],
+        "summary": "Listar sedes",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Sedes", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Sede" } } } } } }
+      },
+      "post": {
+        "tags": ["Sedes"],
+        "summary": "Crear sede",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SedeInput" }, "example": { "nombre": "Sede Centro", "centroId": 10 } } } },
+        "responses": { "201": { "description": "Sede creada" } }
+      }
+    },
+    "/api/sedes/{id}": {
+      "get": {
+        "tags": ["Sedes"],
+        "summary": "Obtener sede por ID",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Sede", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Sede" } } } }, "404": { "description": "No encontrado" } }
+      },
+      "put": {
+        "tags": ["Sedes"],
+        "summary": "Actualizar sede",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SedeInput" } } } },
+        "responses": { "200": { "description": "Actualizado" } }
+      },
+      "delete": {
+        "tags": ["Sedes"],
+        "summary": "Eliminar sede",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "204": { "description": "Eliminado" }, "404": { "description": "No encontrado" } }
+      }
+    },
+    "/api/areas": {
+      "get": {
+        "tags": ["Áreas"],
+        "summary": "Listar áreas",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Áreas", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Area" } } } } } }
+      },
+      "post": {
+        "tags": ["Áreas"],
+        "summary": "Crear área",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AreaInput" }, "example": { "nombre": "Electrónica" } } } },
+        "responses": { "201": { "description": "Área creada" } }
+      }
+    },
+    "/api/areas/{id}": {
+      "get": {
+        "tags": ["Áreas"],
+        "summary": "Obtener área por ID",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Área", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Area" } } } }, "404": { "description": "No encontrado" } }
+      },
+      "put": {
+        "tags": ["Áreas"],
+        "summary": "Actualizar área",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AreaInput" } } } },
+        "responses": { "200": { "description": "Actualizado" } }
+      },
+      "delete": {
+        "tags": ["Áreas"],
+        "summary": "Eliminar área",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "204": { "description": "Eliminado" }, "404": { "description": "No encontrado" } }
+      }
+    },
+    "/api/programas": {
+      "get": {
+        "tags": ["Programas"],
+        "summary": "Listar programas",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Programas", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Programa" } } } } } }
+      },
+      "post": {
+        "tags": ["Programas"],
+        "summary": "Crear programa",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ProgramaInput" }, "example": { "nombre": "Analista QA", "areaId": 4 } } } },
+        "responses": { "201": { "description": "Programa creado" } }
+      }
+    },
+    "/api/programas/{id}": {
+      "get": {
+        "tags": ["Programas"],
+        "summary": "Obtener programa por ID",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Programa", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Programa" } } } }, "404": { "description": "No encontrado" } }
+      },
+      "put": {
+        "tags": ["Programas"],
+        "summary": "Actualizar programa",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ProgramaInput" } } } },
+        "responses": { "200": { "description": "Actualizado" } }
+      },
+      "delete": {
+        "tags": ["Programas"],
+        "summary": "Eliminar programa",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "204": { "description": "Eliminado" }, "404": { "description": "No encontrado" } }
+      }
+    },
+    "/api/cursos": {
+      "get": {
+        "tags": ["Cursos"],
+        "summary": "Listar cursos",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Cursos", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Curso" } } } } } }
+      },
+      "post": {
+        "tags": ["Cursos"],
+        "summary": "Crear curso",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CursoInput" }, "example": { "nombre": "Node.js Básico", "programaId": 2 } } } },
+        "responses": { "201": { "description": "Curso creado" } }
+      }
+    },
+    "/api/cursos/{id}": {
+      "get": {
+        "tags": ["Cursos"],
+        "summary": "Obtener curso por ID",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Curso", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Curso" } } } }, "404": { "description": "No encontrado" } }
+      },
+      "put": {
+        "tags": ["Cursos"],
+        "summary": "Actualizar curso",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CursoInput" } } } },
+        "responses": { "200": { "description": "Actualizado" } }
+      },
+      "delete": {
+        "tags": ["Cursos"],
+        "summary": "Eliminar curso",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "204": { "description": "Eliminado" }, "404": { "description": "No encontrado" } }
+      }
+    },
+    "/api/matriculas": {
+      "get": {
+        "tags": ["Matriculas"],
+        "summary": "Listar matrículas",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Matrículas", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Matricula" } } } } } }
+      },
+      "post": {
+        "tags": ["Matriculas"],
+        "summary": "Crear matrícula",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/MatriculaInput" }, "example": { "personaId": 12, "cursoId": 6, "fecha": "2025-09-01" } } } },
+        "responses": { "201": { "description": "Matrícula creada", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Matricula" } } } } }
+      }
+    },
+    "/api/matriculas/{id}": {
+      "get": {
+        "tags": ["Matriculas"],
+        "summary": "Obtener matrícula por ID",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Matrícula", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Matricula" } } } }, "404": { "description": "No encontrado" } }
+      },
+      "put": {
+        "tags": ["Matriculas"],
+        "summary": "Actualizar matrícula",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/MatriculaInput" } } } },
+        "responses": { "200": { "description": "Actualizado" } }
+      },
+      "delete": {
+        "tags": ["Matriculas"],
+        "summary": "Eliminar matrícula",
+        "parameters": [{ "$ref": "#/components/parameters/idParam" }],
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "204": { "description": "Eliminado" }, "404": { "description": "No encontrado" } }
+      }
+    }
+  }
+}
